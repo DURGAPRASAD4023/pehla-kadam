@@ -1,0 +1,210 @@
+
+@use "../../styles/variables" as *;
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid $border-color;
+  backdrop-filter: blur(12px);
+}
+
+.container {
+  max-width: 1180px;
+  height: 76px;
+  margin: auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 21px;
+  font-weight: 800;
+  color: $text-primary;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    color: $primary;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $primary-light;
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+}
+
+.logoIcon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: $primary-light;
+  color: $primary;
+}
+
+.accent {
+  color: $primary;
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+
+  a {
+    color: $text-secondary;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $primary;
+    }
+
+    &:focus-visible {
+      outline: 3px solid $primary-light;
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+  }
+}
+
+.exploreButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  background: $primary;
+  color: white;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover {
+    background: $primary-dark;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:focus-visible {
+    outline: 3px solid $primary-light;
+    outline-offset: 3px;
+  }
+}
+
+.menuButton {
+  display: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: $text-primary;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    background: $primary-light;
+    color: $primary;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $primary-light;
+    outline-offset: 3px;
+  }
+}
+
+@media (max-width: 650px) {
+  .container {
+    height: 66px;
+    padding: 0 16px;
+  }
+
+  .navLinks {
+    display: none;
+    position: absolute;
+    top: 66px;
+    left: 0;
+    right: 0;
+    padding: 20px 24px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: white;
+    border-bottom: 1px solid $border-color;
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+
+    a {
+      padding: 14px 8px;
+      border-radius: 8px;
+
+      &:hover {
+        background: $primary-light;
+      }
+    }
+
+    &.active {
+      display: flex;
+    }
+  }
+
+  .menuButton {
+    display: grid;
+    flex-shrink: 0;
+  }
+
+  .exploreButton {
+    margin-left: auto;
+    margin-right: 12px;
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .logo {
+    font-size: 18px;
+    gap: 7px;
+  }
+
+  .logoIcon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .exploreButton {
+    padding: 9px;
+    font-size: 11px;
+    margin-right: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo,
+  .navLinks a,
+  .exploreButton,
+  .menuButton {
+    transition: none;
+  }
+}

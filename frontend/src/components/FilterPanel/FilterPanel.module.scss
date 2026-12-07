@@ -1,0 +1,157 @@
+
+@use "../../styles/variables" as *;
+
+.filters {
+  max-width: 1180px;
+  margin: 35px auto 0;
+  padding: 0 20px;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: $text-primary;
+  font-weight: 700;
+  margin-bottom: 16px;
+
+  svg {
+    color: $primary;
+    flex-shrink: 0;
+  }
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  select,
+  button {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid $border-color;
+    border-radius: 10px;
+    background: white;
+    color: $text-primary;
+    font-size: 13px;
+    transition:
+      border-color 0.2s ease,
+      background 0.2s ease,
+      color 0.2s ease;
+  }
+
+  select {
+    min-width: 165px;
+    cursor: pointer;
+
+    &:hover {
+      border-color: $primary;
+    }
+
+    &:focus-visible {
+      outline: 3px solid $primary-light;
+      outline-offset: 2px;
+      border-color: $primary;
+    }
+  }
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: $primary;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: $primary-light;
+      border-color: $primary;
+    }
+
+    &:focus-visible {
+      outline: 3px solid $primary-light;
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: $text-secondary;
+  font-size: 13px;
+  cursor: pointer;
+
+  input {
+    accent-color: $primary;
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 3px solid $primary-light;
+      outline-offset: 3px;
+    }
+  }
+}
+
+@media (max-width: 750px) {
+  .filters {
+    margin-top: 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .filters {
+    padding: 0 16px;
+  }
+
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+
+    select,
+    button {
+      width: 100%;
+      min-width: 0;
+    }
+
+    button {
+      padding: 0 10px;
+    }
+  }
+
+  .toggle {
+    grid-column: 1 / -1;
+    padding: 8px 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .controls {
+    grid-template-columns: 1fr;
+  }
+
+  .toggle {
+    grid-column: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .controls select,
+  .controls button {
+    transition: none;
+  }
+}

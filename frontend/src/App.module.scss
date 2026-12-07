@@ -1,0 +1,52 @@
+
+@use "./styles/variables" as *;
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: $background;
+
+  main {
+    flex: 1;
+  }
+}
+
+.footer {
+  padding: 30px 20px;
+  text-align: center;
+  background: white;
+  border-top: 1px solid $border-color;
+
+  strong {
+    font-size: 20px;
+    color: $text-primary;
+  }
+
+  strong span {
+    color: $primary;
+  }
+
+  p {
+    margin: 8px 0;
+    color: $text-secondary;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  small {
+    color: $text-muted;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer {
+    padding: 26px 16px;
+
+    strong {
+      font-size: 18px;
+    }
+  }
+}

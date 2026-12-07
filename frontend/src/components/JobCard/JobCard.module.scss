@@ -1,0 +1,162 @@
+
+@use "../../styles/variables" as *;
+
+.card {
+  min-width: 0;
+  padding: 24px;
+  background: white;
+  border: 1px solid $border-color;
+  border-radius: 16px;
+  box-shadow: $card-shadow;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.09);
+  }
+
+  h3 {
+    margin-top: 20px;
+    color: $text-primary;
+    font-size: 19px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.companyIcon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: $primary-light;
+  color: $primary;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.badge {
+  padding: 7px 10px;
+  border-radius: 20px;
+  background: #ecfdf5;
+  color: #15803d;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.company {
+  margin-top: 7px;
+  color: $text-secondary;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin-top: 20px;
+
+  span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: $text-secondary;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  svg {
+    flex-shrink: 0;
+    color: $primary;
+  }
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 17px;
+  border-top: 1px solid $border-color;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: $primary;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $primary-dark;
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 3px solid $primary-light;
+      outline-offset: 4px;
+      border-radius: 3px;
+    }
+  }
+}
+
+.date,
+.noLink {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: $text-muted;
+  font-size: 12px;
+}
+
+.date {
+  min-width: 0;
+  overflow-wrap: anywhere;
+
+  svg {
+    flex-shrink: 0;
+  }
+}
+
+.noLink {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 400px) {
+  .card {
+    padding: 18px;
+  }
+
+  .bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .bottom a {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}
